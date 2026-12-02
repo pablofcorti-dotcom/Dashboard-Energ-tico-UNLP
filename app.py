@@ -14,7 +14,7 @@ st.set_page_config(
 
 # 1. Configuración de conexión y carga de base de datos
 # Usamos la ruta oficial de tu Drive
-DATABASE_PATH = '/content/drive/MyDrive/CSV BASE DE DATOS/base_datos_relacional.db'
+DATABASE_PATH = 'base_datos_relacional.db'
 
 def check_db():
     return os.path.exists(DATABASE_PATH)
