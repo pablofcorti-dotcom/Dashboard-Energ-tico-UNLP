@@ -336,10 +336,8 @@ except Exception as e:
         # Añadir línea de media
         fig_eff.add_vline(x=media_unlp, line_dash="dash", line_color="red", annotation_text=f"Media General: {media_unlp:.2f} kWh/m²")
         st.plotly_chart(fig_eff, use_container_width=True)
-import os
-import sqlite3
-import pandas as pd
-import streamlit as st
+
+
 
 st.set_page_config(page_title="Diagnóstico UNLP", layout="wide")
 st.title("Diagnóstico rápido - Base de datos UNLP")
