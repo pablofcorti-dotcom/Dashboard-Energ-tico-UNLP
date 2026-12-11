@@ -336,3 +336,30 @@ except Exception as e:
         # Añadir línea de media
         fig_eff.add_vline(x=media_unlp, line_dash="dash", line_color="red", annotation_text=f"Media General: {media_unlp:.2f} kWh/m²")
         st.plotly_chart(fig_eff, use_container_width=True)
+import os
+import sqlite3
+import pandas as pd
+import streamlit as st
+
+st.set_page_config(page_title="Diagnóstico UNLP", layout="wide")
+st.title("Diagnóstico rápido - Base de datos UNLP")
+
+DB_LOCAL = "base_datos_relacional.db"
+DB_DRIVE = "/content/drive/MyDrive/CSV BASE DE DATOS/base_datos_relacional.db"
+db_path = DB_LOCAL if os.path.exists(DB_LOCAL) else DB_DRIVE
+
+st.write("Ruta seleccionada:", db_path)
+st.write("Existe archivo:", os.path.exists(db_path))
+
+if not os.path.exists(db_path):
+    st.error("No se encuentra el archivo .db en ninguna de las dos rutas.")
+    st.stop()
+
+try:
+    conn = sqlite3.connect(db_path)
+    tablas = pd.read_sql_query("SELECT name FROM sqlite_master WHERE type='table';", conn)
+    conn.close()
+    st.success("Conexión SQLite exitosa.")
+    st.dataframe(tablas, use_container_width=True)
+except Exception as e:
+    st.exception(e)
